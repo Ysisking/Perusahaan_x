@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Komentar contoh: perubahan kecil untuk alur git status, add, commit, dan push.
 require_once __DIR__ . '/db.php';
 
 function header_html(string $judul): void
