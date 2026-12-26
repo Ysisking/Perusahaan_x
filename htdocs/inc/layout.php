@@ -11,7 +11,6 @@ function header_html(string $judul): void
         'pesanan.php'       => 'Pesanan',
         'pesanan_baru.php'  => 'Pesanan Baru',
         'piutang.php'       => 'Piutang',
-        'data.html'         => 'Semua Tabel',
     ];
     $aktif = basename($_SERVER['SCRIPT_NAME']);
     echo '<!doctype html><html lang="id"><head><meta charset="utf-8">'
