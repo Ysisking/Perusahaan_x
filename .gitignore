@@ -1,0 +1,25 @@
+# kredensial dan rahasia
+htdocs/inc/config.php
+.env*
+*.key
+*.pem
+*.sqlite
+
+# lingkungan dan paket yang dapat dibuat ulang
+.venv/
+venv/
+__pycache__/
+node_modules/
+
+# arsip dan cadangan
+*.zip
+backup_*.sql
+
+# dokumentasi layar dan skrip bantu lokal
+dokumentasi_hosting/
+ftp_diagnose*.ps1
+
+# editor dan sistem
+.vscode/
+Thumbs.db
+.DS_Store

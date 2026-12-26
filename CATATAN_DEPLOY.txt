@@ -1,0 +1,64 @@
+PAKET DEPLOY perusahaan_x -> InfinityFree (diperbarui untuk batasan hosting gratis)
+==================================================================================
+Isi folder ini:
+  db_perusahaan_x_infinityfree.sql   <- PAKAI INI untuk impor (phpMyAdmin hosting, tab Import)
+  htdocs/                            -> unggah ISINYA ke folder htdocs di hosting
+  perusahaan_x_htdocs.zip            -> sama dengan htdocs/, untuk diunggah lalu diekstrak di File Manager
+
+Batasan InfinityFree yang dipenuhi
+  Hak MySQL: hanya ALTER, CREATE, DELETE, DROP, INDEX, INSERT, SELECT, UPDATE, LOCK TABLES
+   -> tanpa TRIGGER, VIEW, PROCEDURE, FUNCTION, EVENT, tabel TEMPORARY, DEFINER, CREATE/USE DATABASE
+  Engine hanya MyISAM -> semua tabel ENGINE=MyISAM; FOREIGN KEY diabaikan, tanpa transaksi
+  Berkas maks 10 MB -> file terbesar di paket ini kurang dari 25 KB
+  9 koneksi MySQL   -> satu koneksi PDO per permintaan, tanpa koneksi persisten
+  Tanpa email       -> kode tidak memakai mail()
+
+Langkah (dikerjakan Th di akun InfinityFree)
+ 1. Buat database MySQL di panel. Catat hostname (sqlXXX.infinityfree.com), nama database, username, password.
+ 2. phpMyAdmin hosting > pilih database > Import > db_perusahaan_x_infinityfree.sql.
+    Aman diulang: file ini memakai DROP TABLE IF EXISTS dan menimpa tabel yang sudah terimpor sebagian.
+ 3. Edit htdocs/inc/config.php: ISI_MYSQL_HOSTNAME, ISI_NAMA_DATABASE, ISI_USERNAME_DB, ISI_PASSWORD_DB.
+ 4. Unggah isi htdocs/ (File Manager atau FTP). Pilih PHP 8.1 atau lebih baru di panel bila ada pilihannya.
+ 5. Buka domain: / (dasbor), /data.html (semua tabel), /pelanggan.php, /pesanan_baru.php.
+
+Yang dibuang atau diganti dibanding database lokal
+ A. Trigger dibuang (1):
+    trg_gr_tambah_stok (AFTER INSERT pada penerimaan_barang): menambah persediaan.qty_onhand saat barang diterima.
+    Di hosting, stok tidak bertambah otomatis dari penerimaan barang. Aplikasi web belum punya halaman penerimaan barang.
+ B. View dibuang (2), diganti subkueri di aplikasi (inc/queries.php):
+    v_piutang      -> dipakai index.php, piutang.php, pesanan_baru.php
+    v_perlu_restok -> dipakai index.php
+    File SQL memuat DROP VIEW IF EXISTS untuk keduanya. Halaman data.html kini menampilkan 14 tabel (tanpa tab view).
+ C. FOREIGN KEY dibuang (14). Format: tabel.nama -> tabel induk (ON DELETE / ON UPDATE)
+    faktur_pembelian.fk_fb_faktur       -> faktur            (CASCADE / CASCADE)
+    faktur_pembelian.fk_fb_po           -> pesanan_pembelian (RESTRICT / CASCADE)
+    faktur_penjualan.fk_fj_faktur       -> faktur            (CASCADE / CASCADE)
+    faktur_penjualan.fk_fj_pesanan      -> pesanan_penjualan (RESTRICT / CASCADE)
+    item_pesanan.fk_item_pesanan        -> pesanan_penjualan (CASCADE / CASCADE)
+    item_pesanan.fk_item_produk         -> produk            (RESTRICT / CASCADE)
+    item_po.fk_itempo_po                -> pesanan_pembelian (CASCADE / CASCADE)
+    item_po.fk_itempo_produk            -> produk            (RESTRICT / CASCADE)
+    pembayaran.fk_bayar_faktur          -> faktur            (CASCADE / CASCADE)
+    penerimaan_barang.fk_gr_itempo      -> item_po           (RESTRICT / CASCADE)
+    pengiriman.fk_kirim_pesanan         -> pesanan_penjualan (RESTRICT / CASCADE)
+    persediaan.fk_stok_produk           -> produk            (CASCADE / CASCADE)
+    pesanan_pembelian.fk_po_pemasok     -> pemasok           (RESTRICT / CASCADE)
+    pesanan_penjualan.fk_pesanan_pelanggan -> pelanggan      (RESTRICT / CASCADE)
+    Akibatnya integritas rujukan tidak dijaga database. Yang sudah dijaga aplikasi: pelanggan yang punya pesanan
+    tidak bisa dihapus (pelanggan.php), pesanan hanya untuk pelanggan aktif dan produk yang ada (pesanan_baru.php).
+    Aturan CASCADE/RESTRICT lainnya tidak dijaga: hati-hati bila menghapus data langsung di phpMyAdmin.
+    Indeks (KEY) pada kolom rujukan tetap dibuat. 8 aturan CHECK tetap ada, ditulis tanpa kata CONSTRAINT.
+ D. Transaksi (pesanan_baru.php): MyISAM tidak punya transaksi. Penyimpanan pesanan kini diserialkan dengan GET_LOCK
+    dan, bila gagal di tengah jalan, header/item/reservasi stok dibatalkan manual.
+ E. config.php: APP_DEBUG=false. cek_koneksi.php, backup_harian.bat, BACA_SAYA.txt, folder database/ tidak disertakan.
+
+Hasil uji lokal (database sementara + user dengan hak persis daftar di atas; sudah dihapus)
+  Impor 2x berhasil; 14 tabel MyISAM, 0 view, 0 trigger, 0 foreign key. Dasbor, piutang, pesanan, pelanggan, data.html
+  identik dengan lokal (5 pelanggan aktif, 2 pesanan terbuka, piutang Rp 3.800.000, 2 produk restok). Tambah/hapus pelanggan,
+  penolakan hapus pelanggan ber-pesanan, penolakan stok kurang, dan pesanan berhasil semuanya berfungsi.
+
+Perhatian
+ - Data memuat baris uji PLG990 "UJI SINKRON - baris uji, boleh dihapus" (AKTIF). Itu sebabnya pelanggan aktif = 5, bukan 4.
+   Hapus lewat halaman Pelanggan bila tidak diperlukan.
+ - config.php berisi password setelah diisi: jangan dibagikan. File .sql jangan diunggah ke htdocs.
+ - InfinityFree dapat menampilkan halaman uji browser pada permintaan fetch; bila data.html gagal memuat, buka api.php sekali di browser.

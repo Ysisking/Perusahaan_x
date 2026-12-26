@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#222;background:#f4f6f9}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{background:#1f3864;color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:12px 16px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px}
+.top a{color:#dbe6f7;text-decoration:none;padding:6px 10px;border-radius:4px}
+.top a.on,.top a:hover{background:#2e75b6;color:#fff}
+h1{font-size:22px;margin:22px 0 14px;color:#1f3864}
+h2{font-size:17px;margin:24px 0 10px;color:#2e75b6}
+table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:16px}
+th,td{padding:7px 10px;border-bottom:1px solid #e3e7ee;text-align:left;vertical-align:top}
+th{background:#dae8fc;font-weight:600;text-transform:capitalize}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:8px}
+.card{background:#fff;border:1px solid #dfe5ee;border-radius:6px;padding:14px}
+.card b{display:block;font-size:22px;color:#1f3864}
+.alert{padding:10px 14px;border-radius:5px;margin:0 0 16px;border-left:5px solid}
+.alert.ok{background:#e8f5e9;border-color:#43a047}
+.alert.err{background:#fdecea;border-color:#c62828}
+form.box{background:#fff;border:1px solid #dfe5ee;border-radius:6px;padding:16px;margin-bottom:18px}
+label{display:block;font-weight:600;margin:8px 0 4px}
+input,select{width:100%;padding:7px 9px;border:1px solid #b8c2d0;border-radius:4px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+button,.btn{display:inline-block;background:#2e75b6;color:#fff;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+button.danger{background:#c62828;padding:4px 10px;font-size:13px}
+form.inline{display:inline}
+.muted{color:#6b7280;font-size:13px}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#eef2f7}
+.ok-t{color:#2e7d32}.err-t{color:#c62828}
+footer{padding:24px 16px}

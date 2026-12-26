@@ -1,0 +1,15 @@
+/* Pelengkap style.css khusus halaman data.html */
+.tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.tools input { max-width: 320px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button { background: #fff; color: #1f3864; border: 1px solid #1f3864; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+.tabs button .n { opacity: .7; margin-left: 4px; }
+.tabs button.view { border-style: dashed; }
+.tabs button[aria-selected="true"] { background: #1f3864; color: #fff; }
+.scroll { overflow-x: auto; }
+th.urut { cursor: pointer; user-select: none; white-space: nowrap; }
+th.urut::after { content: " \2195"; opacity: .35; }
+th.urut[data-arah="asc"]::after { content: " \25B2"; opacity: 1; }
+th.urut[data-arah="desc"]::after { content: " \25BC"; opacity: 1; }
+td.kosong { color: #888; font-style: italic; }
+.pk { font-weight: 700; }
